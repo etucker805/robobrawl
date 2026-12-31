@@ -1,5 +1,6 @@
 #include "robobrawl_control.hpp"
 #include "robobrawl.hh"
+#include <algorithm>
 #include <cstdint>
 
 namespace robobrawl {
@@ -108,6 +109,10 @@ namespace robobrawl {
     cs.target(target);
     cs.source(device_id_);
     cs_writer_.send(cs);
+
+    // remember its ours, button data from unclaimed systems gets ignored
+    if(std::find(claimed_systems_.begin(), claimed_systems_.end(), target) == claimed_systems_.end())
+      claimed_systems_.push_back(target);
   }
 
   void Robobrawl_Control::send_lights_config(Identity target, SystemId new_system){
