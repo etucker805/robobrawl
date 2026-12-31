@@ -85,7 +85,7 @@ namespace robobrawl {
           break;
         case robobrawl::States::STATE_ORANGE_READY:
           // check bllue, Im not gonna allow tapouts at this states.
-          if( data.color() == robobrawl::ButtonColor::BUTTON_ORANGE && data.mainPressed()){
+          if( data.color() == robobrawl::ButtonColor::BUTTON_BLUE && data.mainPressed()){
             states_[data.sysName()] = robobrawl::States::STATE_BOTH_READY;
             sc.newState(robobrawl::States::STATE_BOTH_READY);
             sc_writer_.send(sc);

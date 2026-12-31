@@ -23,6 +23,8 @@
 void
 robobrawl::cleanup()
 {
+  gui_cleanup();
+
   active_mc.clear();
   known_devices.clear();
 

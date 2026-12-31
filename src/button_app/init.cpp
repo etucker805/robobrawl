@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <csignal>
 #include <cstdlib>
+#include <string>
 
 
 // ---------------------------------------------------------------
@@ -46,6 +47,7 @@ static void print_usage(int argc, char* argv[])
   fprintf(stderr, "   -p  <port>           : specify active load port ( ac / dc )\n");
   fprintf(stderr, "   -d <domain_id>       : specify the DDS DomainId to join [default: %d]\n", domain_id);
   fprintf(stderr, "   -q <url_to_qos_xml>  : specify the path to the QoS XML file [default: %s]\n", qos_file.c_str());
+  fprintf(stderr, "   -c <blue|orange>     : which side of the arena this button is on\n");
   fprintf(stderr, "   -s <System>          : specify the system to use at startup\n");
 }
 
@@ -53,7 +55,7 @@ static void print_usage(int argc, char* argv[])
 static int parse_args(int argc, char* argv[])
 {
   int opt;
-  while ((opt = toc_getopt(argc, argv, "q:hd:s:p:-")) != -1) {
+  while ((opt = toc_getopt(argc, argv, "q:hd:s:c:p:-")) != -1) {
     switch (opt) {
       
     default: /* '?' */
@@ -73,6 +75,17 @@ static int parse_args(int argc, char* argv[])
 
     case 's':
       system_name_base = toc_optarg;
+      break;
+
+    case 'c':
+      if (std::string(toc_optarg) == "blue") {
+        button.set_color(robobrawl::ButtonColor::BUTTON_BLUE);
+      } else if (std::string(toc_optarg) == "orange") {
+        button.set_color(robobrawl::ButtonColor::BUTTON_ORANGE);
+      } else {
+        fprintf(stderr, "Invalid side '%s', expected blue or orange\n", toc_optarg);
+        return -1;
+      }
       break;
 
     case 'h':
@@ -112,13 +125,28 @@ void robobrawl::init(int argc, char* argv[])
     active_mc.init(robobrawl_context);
     known_devices.init(robobrawl_context);
 
-    button.init(robobrawl_context, baseDeviceId + "-BUTTON-1" + "-");
+    // each side needs its own id, or everyone else sees the two buttons as one device
+    std::string side = "UNKNOWN";
+    if (button.color() == ButtonColor::BUTTON_BLUE)
+      side = "BLUE";
+    else if (button.color() == ButtonColor::BUTTON_ORANGE)
+      side = "ORANGE";
+
+    button.init(robobrawl_context, baseDeviceId + "-BUTTON-" + side);
 
     robobrawl_devices.push_back(&button);
   
     // init all DDS entities:
     robobrawl_context.subscriber().enable();
     robobrawl_context.publisher().enable();
+
+    if (button.color() == ButtonColor::BUTTON_UNKNOWN)
+      std::cerr << "No side given (-c blue / -c orange), control will ignore our presses" << std::endl;
+
+    if (gui_setup(&button) != 0) {
+      std::cerr << "GUI initialization failed; stopping the application." << std::endl;
+      done = true;
+    }
 
   }
   catch (const std::exception& e) {

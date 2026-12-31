@@ -29,6 +29,9 @@ robobrawl::main_loop()
     for (auto device: robobrawl_devices)
       device->update_state();
 
+    // draw the screen, and handle presses
+    gui_main_loop();
+
     // ------------------------------------------
     // publish to TMS infrastructure:
     
