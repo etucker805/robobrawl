@@ -12,6 +12,8 @@ namespace robobrawl {
     robobrawl::Identity active_dev_id = dev_id;
     
     
+    current_state = States::STATE_IDLE_OFF; // until control says otherwise
+
     Robobrawl_Button::init(context, dev_id);
 
 
@@ -125,6 +127,20 @@ namespace robobrawl {
     std::cout << "Time expored on a timer! ayyya" << std::endl;
   }
  
+  // -------------------------------------------------------
+  void Button::send_data_message(SystemId system, ButtonColor color,
+                                 bool readyPress, bool tapoutPress, bool unstickPress)
+  {
+    robobrawl::ButtonData data;
+    data.deviceId(device_id_);
+    data.sysName(system);
+    data.color(color);
+    data.mainPressed(readyPress);
+    data.tapoutPressed(tapoutPress);
+    data.unstickPressed(unstickPress);
+    bd_writer_.send(data);
+  }
+
   // -------------------------------------------------------
   void Button::do_continuous()
   {

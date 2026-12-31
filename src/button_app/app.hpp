@@ -27,6 +27,7 @@
 #include "device/known_devices.hpp"
 
 #include "roles/button.hpp"
+#include "interface/interface.hpp"
 
 namespace robobrawl {
 

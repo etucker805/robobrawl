@@ -32,8 +32,15 @@ namespace robobrawl {
                             bool unstickPress); // called in gui or wherever polling happens... idealy. 
 
     void do_continuous() override;
+
+    // which side of the arena this button is on
+    void set_color(ButtonColor color) { color_ = color; }
+    [[nodiscard]] ButtonColor color() const { return color_; }
+    [[nodiscard]] SystemId system() const { return device_info_.system(); }
+
   protected:
     robobrawl::String32 serial_num_{};
+    ButtonColor color_ = ButtonColor::BUTTON_UNKNOWN;
 
 
   };
