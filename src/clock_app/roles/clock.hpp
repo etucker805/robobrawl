@@ -3,6 +3,7 @@
 #include "robobrawl.hh"
 #include "robobrawl/components/robobrawl_context.hpp"
 #include "robobrawl/device/robobrawl_clock.hpp"
+#include <cstdint>
 
 
 namespace robobrawl {
@@ -11,7 +12,7 @@ namespace robobrawl {
 
   class Clock : public Robobrawl_Clock {
   public:
-    void init(RobobrawlContext& context, const robobrawl::Identity& dev_id);
+    void init(RobobrawlContext& context, const robobrawl::Identity& dev_id, uint32_t clock_size);
 
     void init_device_info() override;  // called by init() to configure device specific DeviceInfo
 
@@ -30,6 +31,8 @@ namespace robobrawl {
 
     void do_continuous() override;
     void do_medium() override;
+
+    uint32_t num_led_per_seg_;
 
   protected:
     robobrawl::String32 serial_num_{};

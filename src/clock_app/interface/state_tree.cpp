@@ -60,7 +60,7 @@ namespace robobrawl{
             if(time_remaining < 0) time_remaining = 0;
 
             Colors clock_color;
-            // @TODO determine color
+            // @TODO add colors for no lights. 
             if( device->current_state == States::STATE_COUNTDOWN_3_2_1 ){
                     clock_color = Colors::COLOR_WHITE;
             } else if(device->current_state == States::STATE_RUNNING_MATCH ) {
@@ -83,7 +83,7 @@ namespace robobrawl{
                 clock_color = Colors::COLOR_WHITE; // in case I messed any.
             }
             
-            
+            // set time display, cuz all of these are time-based
             if(time_remaining >= 60){
                 writeTime(Colors::COLOR_WHITE, time_remaining / 60, time_remaining % 60, true);
             }
@@ -97,9 +97,11 @@ namespace robobrawl{
                 
         case States::STATE_INDIVIDUAL_OVERRIDE:
             // I gott figure out how to make this do htis thing right... haaaaa
+            // I have decided this is not a feature anymore. lol.
             break;
         default:
             // uh what.
+            //panik or somehting
             break;
         }
 

@@ -13,6 +13,8 @@ static std::string qos_file = "file:///mil-std-3071_qos_library.xml";
 static std::string baseDeviceId;
 // static std::string serialNum;
 static uint32_t    domain_id = 0;
+static uint32_t    clock_size = 3;
+static bool        has_gears = 1;
 
 static robobrawl::Clock clock_device;
 
@@ -41,10 +43,11 @@ static void print_usage(int argc, char* argv[])
 {
   fprintf(stderr, "Usage: %s \n", argv[0]);
   fprintf(stderr, "   -h                   : this help messaage\n");
-  fprintf(stderr, "   -p  <port>           : specify active load port ( ac / dc )\n");
   fprintf(stderr, "   -d <domain_id>       : specify the DDS DomainId to join [default: %d]\n", domain_id);
   fprintf(stderr, "   -q <url_to_qos_xml>  : specify the path to the QoS XML file [default: %s]\n", qos_file.c_str());
-  fprintf(stderr, "   -s <serial number>   : specify the serial number to use throughout\n");
+  fprintf(stderr, "   -s <size>            : specify the size of the clock ( robobrawl = 3, dpd = 1? )\n");
+  fprintf(stderr, "   -g <has_gears>       : specify if the clock has gears (4 segments, start & end) \n");
+
 }
 
 // ---------------------------------------------------------------
@@ -70,7 +73,11 @@ static int parse_args(int argc, char* argv[])
       break;
 
     case 's':
-      // serialNum = toc_optarg;
+      clock_size = static_cast<uint32_t>(atoi(toc_optarg));
+      break;
+
+    case 'g':
+      has_gears = static_cast<uint32_t>(atoi(toc_optarg));
       break;
 
     case 'h':
@@ -100,16 +107,16 @@ void robobrawl::init(int argc, char* argv[])
       fprintf(stderr, "Failed to initialize CoreDX DDS: missing license?\n");
       exit(1);
     }
-    leds_init();
-
+    
+    leds_init(clock_size == 0 ? 3 : clock_size , has_gears);
     baseDeviceId = "robobrawl";     // todo: select a good value here
-
+    
     robobrawl_context.init(domain_id, qos_file, baseDeviceId);
 
     active_mc.init(robobrawl_context);
     known_devices.init(robobrawl_context);
 
-    clock_device.init(robobrawl_context, baseDeviceId + "-CLOCK-1" );
+    clock_device.init(robobrawl_context, baseDeviceId + "-CLOCK-1", clock_size == 0? 3 : clock_size );
 
     robobrawl_devices.push_back(&clock_device);
   

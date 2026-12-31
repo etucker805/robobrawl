@@ -45,7 +45,7 @@ namespace robobrawl {
 
       void send_lights_config(Identity target, SystemId new_system);
 
-      void send_clock_config(Identity target, SystemId new_system, uint16_t new_ledSegPerDigitSeg, uint16_t new_hasArenaLights, const std::optional<LedConfig>& led_conf );
+      void send_clock_config(Identity target, SystemId new_system, uint16_t new_hasArenaLights, const std::optional<LedConfig>& led_conf );
 
       inline void update_state_of_system(SystemId target, States new_state, TimeData time){
         states_[target] = new_state;

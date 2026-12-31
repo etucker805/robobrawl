@@ -4,10 +4,11 @@
 
 namespace robobrawl {
 
-  void Clock::init(RobobrawlContext& context, const robobrawl::Identity& dev_id)
+  void Clock::init(RobobrawlContext& context, const robobrawl::Identity& dev_id, uint32_t clock_size)
   {
 
     robobrawl::Identity active_dev_id = dev_id;
+    num_led_per_seg_ = clock_size;
 
 
     
