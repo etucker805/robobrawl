@@ -519,9 +519,6 @@ struct ClockConfig{
     @optional 
     LedConfig ledConfig;
 
-    @optional 
-    short ledSegPerDigitSeg;
-
     @optional
     short hasArenaLights; // if == 0, do red clock and stuff for winner and end match, whatever. 
 

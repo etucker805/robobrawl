@@ -134,7 +134,7 @@ namespace robobrawl {
     bc_writer_.send(bc);
   }
 
-  void Robobrawl_Control::send_clock_config(Identity target, SystemId new_system, uint16_t new_ledSegPerDigitSeg, uint16_t new_hasArenaLights, const std::optional<LedConfig>& led_conf){
+  void Robobrawl_Control::send_clock_config(Identity target, SystemId new_system, uint16_t new_hasArenaLights, const std::optional<LedConfig>& led_conf){
     robobrawl::ClockConfig cc;
     cc.source(device_id_);
     cc.target(target);
@@ -144,8 +144,7 @@ namespace robobrawl {
     if(led_conf.has_value())
       cc.ledConfig(led_conf.value());
   
-    if(new_ledSegPerDigitSeg > 0)
-      cc.ledSegPerDigitSeg(new_ledSegPerDigitSeg);
+
   
     if(new_hasArenaLights >= 0)
       cc.hasArenaLights(new_hasArenaLights);

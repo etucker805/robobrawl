@@ -1,36 +1,21 @@
-okay so mesages..... 
+ - for the things I do over break cuz its been a while Im just gonna re-find problems lol 
 
-I have in msg/
-    - active mc state
-    - devinfo
-    - heartbeat
-    - reply 
+Clock
+    - need to work on lighting as I made it do variale size clocks ( JUST TEST NOW i THINK)
+    - issue I see next is that the seg -> led nums map or whatever it is is static, needs to be init generated, I think its not as hard as it seems. 
+    - also know that when we write to a seg atm we do num -1 num num+1 type deal, must change I think num + (0, numledsinseg) type deal. 
+    - add support for the has ligths flag, in the tree I think. 
 
-in idl : 
-    - clock command
-        - may want to rework these into 'request' structure, so I get replys and stuff... do I wan to deal with from statae? no. I dont. 
-    - button command
-        - same request change 
-    - buttno Data
-        - ack on rec data? I think its sworth, but I might just do reliable qos.... 
-    - arena command
-        -request
+CONTROL
+ - idk make better ig... this is gonna come with testing to see what things I can actualy send and whatnot 
 
-should add
-    - some kind of status message, for printout on controller
+BUTTON
+ - need gui... 
+ - also need to make sure the message structure can do what it should, I have not tested buttons at all.
+ - CAD a case, or find on off o the interenets
 
-
-
-data: 
-    - better way to so like button state command I think... jsut global state vars that I thin deal with? cause I have compute now... les overhead on gui... I think htat whould work... 
-    - still so parsing on control, get data from things, then send out New State! to everything... then I think I need affiliation keys... call it system name? whatever, in Idenity struct. 
-    - what do about timing then, I have compute so trust the pi and have it send a done sig, med speed sync cast from control to everything else... 
-    - 
-
-
-
-
-Just in case: 
- // tapouts and unsticks ... I may need a return from unstick.. or we send time with pause state, save that then continue.
-            // id have to save it here to, migth as well just make it less on teh pi side and just send whatever resume time on the run match state change, or I could do it from 3-2-1 too...
-            // I guess the clock would have to store max time to get the green - yellow - red times to work correctly... or I coukld have a clcok command msg that will update that...
+LIGHTS
+ - these need to exitst
+  - make it a DPD / robobrawl flag i think, to go from one node doing half robobrawl, to one node doing whole of dpd. ( I think its just how I calc coords)
+  - PCB?@>@>>!@>>!@>>!Epoch
+  - also cad a case and or a connector... fahhhhh
