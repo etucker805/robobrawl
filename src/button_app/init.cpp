@@ -125,7 +125,14 @@ void robobrawl::init(int argc, char* argv[])
     active_mc.init(robobrawl_context);
     known_devices.init(robobrawl_context);
 
-    button.init(robobrawl_context, baseDeviceId + "-BUTTON-1" + "-");
+    // each side needs its own id, or everyone else sees the two buttons as one device
+    std::string side = "UNKNOWN";
+    if (button.color() == ButtonColor::BUTTON_BLUE)
+      side = "BLUE";
+    else if (button.color() == ButtonColor::BUTTON_ORANGE)
+      side = "ORANGE";
+
+    button.init(robobrawl_context, baseDeviceId + "-BUTTON-" + side);
 
     robobrawl_devices.push_back(&button);
   
